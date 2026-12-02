@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Vault | Regional Trend Content Studio</title>
+  <meta name="description" content="Revisit bookmarked content hooks and saved filter combinations stored right in your browser." />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <header class="site-nav-wrap">
+    <nav class="navbar" aria-label="Main Navigation">
+
+      
+      <a href="index.html" class="brand">Regional Trend <span>Studio</span></a>
+
+      
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" />
+          </svg>
+          Home
+        </a>
+
+        <a href="explore.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" />
+          </svg>
+          Explore
+        </a>
+
+        <a href="compare.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="7" height="16" rx="2" /><rect x="14" y="4" width="7" height="16" rx="2" />
+          </svg>
+          Compare
+        </a>
+
+        <a href="saved.html" class="nav-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h12v18l-6-4-6 4z" />
+          </svg>
+          Saved
+          
+          <span class="nav-badge" id="savedCountBadge">0</span>
+        </a>
+
+        <a href="about.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" />
+          </svg>
+          About
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="container">
+
+    
+    <section class="page-header">
+      <h1>Saved <span>Vault</span></h1>
+      <p>Revisit bookmarked content hooks and saved filter combinations stored right in your browser.</p>
+    </section>
+
+    
+    
+    <div class="tabs-bar" role="tablist" aria-label="Saved Vault Sections">
+      <button type="button" role="tab" id="tabIdeas" class="tab-btn active" aria-selected="true" aria-controls="ideasPanel">Saved Ideas (<span id="ideasCount">0</span>)</button>
+      <button type="button" role="tab" id="tabPresets" class="tab-btn" aria-selected="false" aria-controls="presetsPanel">Saved Presets (<span id="presetsCount">0</span>)</button>
+    </div>
+
+    
+    <section id="ideasPanel" role="tabpanel" aria-labelledby="tabIdeas">
+
+      
+      <div class="controls vault-controls">
+        <div class="field">
+          <label for="savedRegionFilter">Region</label>
+          <select id="savedRegionFilter">
+            <option value="">All regions</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="savedCategoryFilter">Category</label>
+          <select id="savedCategoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="savedSearchInput">Search</label>
+          <input type="search" id="savedSearchInput" placeholder="Search hooks, captions, trends..." aria-label="Search saved ideas" />
+        </div>
+
+        <div class="field field-action vault-actions">
+          <button type="button" id="downloadTxtBtn" class="btn btn-secondary">Download .txt</button>
+          <button type="button" id="clearAllIdeasBtn" class="btn btn-danger">Clear all</button>
+        </div>
+      </div>
+
+      
+      <div id="emptyIdeasState" class="state-box hidden">
+        <div class="state-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M6 3h12v18l-6-4-6 4z" />
+          </svg>
+        </div>
+        <p><strong>No saved ideas match yet.</strong></p>
+        <p>Save hooks you like from Explore or Compare and they will show up here.</p>
+        <a href="explore.html" class="btn btn-primary">Explore trends</a>
+      </div>
+
+      
+      <div id="savedIdeasGrid" class="trend-grid">
+        
+      </div>
+    </section>
+
+    
+    <section id="presetsPanel" class="hidden" role="tabpanel" aria-labelledby="tabPresets">
+
+      
+      <div id="emptyPresetsState" class="state-box hidden">
+        <div class="state-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M4 6h16M7 12h10M10 18h4" />
+          </svg>
+        </div>
+        <p><strong>No saved presets yet.</strong></p>
+        <p>On the Explore page, choose your filters and press "Save this filter combo" to keep them here.</p>
+        <a href="explore.html" class="btn btn-primary">Go to Explore</a>
+      </div>
+
+      
+      <div id="savedPresetsGrid" class="presets-grid">
+        
+      </div>
+    </section>
+
+  </main>
+
+  
+  <footer class="footer">Sample trend data for demo purposes · Built for creators</footer>
+
+  
+  <script defer src="config.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="saved.js"></script>
+</body>
+</html>

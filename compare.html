@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Regions | Regional Trend Content Studio</title>
+  <meta name="description" content="Side-by-side regional trends to spot shared momentum and local content gaps." />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <header class="site-nav-wrap">
+    <nav class="navbar" aria-label="Main Navigation">
+
+      
+      <a href="index.html" class="brand">Regional Trend <span>Studio</span></a>
+
+      
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" />
+          </svg>
+          Home
+        </a>
+
+        <a href="explore.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" />
+          </svg>
+          Explore
+        </a>
+
+        <a href="compare.html" class="nav-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="7" height="16" rx="2" /><rect x="14" y="4" width="7" height="16" rx="2" />
+          </svg>
+          Compare
+        </a>
+
+        <a href="saved.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h12v18l-6-4-6 4z" />
+          </svg>
+          Saved
+          
+          <span class="nav-badge" id="savedCountBadge">0</span>
+        </a>
+
+        <a href="about.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" />
+          </svg>
+          About
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="container">
+
+    
+    <section class="page-header">
+      <h1>Compare <span>Regions</span></h1>
+      <p>Side-by-side regional trends to spot shared momentum and local content gaps.</p>
+    </section>
+
+    
+    
+    <section class="controls compare-controls" aria-label="Comparison Filters">
+      <div class="field">
+        <label for="regionA">Region A</label>
+        <select id="regionA">
+          <option value="">Loading regions...</option>
+        </select>
+      </div>
+
+      <div class="field field-action">
+        <button type="button" id="swapRegionsBtn" class="btn btn-secondary" aria-label="Swap Region A and Region B">⇄ Swap</button>
+      </div>
+
+      <div class="field">
+        <label for="regionB">Region B</label>
+        <select id="regionB">
+          <option value="">Loading regions...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="audience">Audience</label>
+        <select id="audience">
+          <option value="">All audiences</option>
+        </select>
+      </div>
+    </section>
+
+    
+    <section class="insights-box" id="insightsBox" aria-live="polite">
+      <h2>Key Insights</h2>
+      <ul id="insightsList" class="insights-list">
+        
+        <li>Insights will appear here once both regions have loaded.</li>
+      </ul>
+    </section>
+
+    
+    <section class="summary-grid" aria-label="Region Summaries">
+
+      
+      <article class="summary-card" id="summaryA">
+        <h2 class="summary-title">Region A</h2>
+        <p class="summary-total"><strong>0</strong> trends</p>
+        <div class="count-pills" aria-label="Region A trends by momentum">
+          <span class="count-pill emerging"><strong>0</strong> Emerging</span>
+          <span class="count-pill peaking"><strong>0</strong> Peaking</span>
+          <span class="count-pill fading"><strong>0</strong> Fading</span>
+        </div>
+        <p class="summary-category">Most common category: <strong>None yet</strong></p>
+      </article>
+
+      <article class="summary-card" id="summaryB">
+        <h2 class="summary-title">Region B</h2>
+        <p class="summary-total"><strong>0</strong> trends</p>
+        <div class="count-pills" aria-label="Region B trends by momentum">
+          <span class="count-pill emerging"><strong>0</strong> Emerging</span>
+          <span class="count-pill peaking"><strong>0</strong> Peaking</span>
+          <span class="count-pill fading"><strong>0</strong> Fading</span>
+        </div>
+        <p class="summary-category">Most common category: <strong>None yet</strong></p>
+      </article>
+
+    </section>
+
+    
+    
+    <section id="compareResults" aria-live="polite">
+
+      
+      <div id="loadingState" class="state-box hidden" role="status">
+        <p>Loading rising trends...</p>
+      </div>
+
+      
+      <div id="emptyState" class="state-box hidden">
+        <p><strong>No trends match these filters.</strong></p>
+        <p>Try another category or audience, or choose different regions.</p>
+        <button type="button" id="emptyResetBtn" class="btn btn-secondary">Reset filters</button>
+      </div>
+
+      
+      <div id="errorState" class="state-box hidden">
+        <p><strong>We couldn't load trends right now.</strong></p>
+        <p>Please check your connection and try again.</p>
+        <button type="button" id="retryBtn" class="btn btn-primary">Try again</button>
+      </div>
+
+      
+      <div class="compare-grid">
+
+        
+        <section class="compare-col">
+          <h2 id="regionAHeading" class="region-heading">Region A</h2>
+          <div id="regionAList" class="trend-grid">
+            
+          </div>
+        </section>
+
+        
+        <section class="compare-col">
+          <h2 id="regionBHeading" class="region-heading">Region B</h2>
+          <div id="regionBList" class="trend-grid">
+            
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="footer">Sample trend data for demo purposes · Built for creators</footer>
+
+  
+  <script defer src="config.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="compare.js"></script>
+</body>
+</html>

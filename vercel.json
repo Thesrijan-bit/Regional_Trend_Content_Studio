@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/trends",
+      "destination": "/api/trends"
+    },
+    {
+      "source": "/regions",
+      "destination": "/api/regions"
+    }
+  ]
+}

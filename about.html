@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Regional Trend Content Studio</title>
+  <meta name="description" content="How regional trend intelligence helps creators turn local momentum into high-performing content." />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <header class="site-nav-wrap">
+    <nav class="navbar" aria-label="Main Navigation">
+
+      
+      <a href="index.html" class="brand">Regional Trend <span>Studio</span></a>
+
+      
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" />
+          </svg>
+          Home
+        </a>
+
+        <a href="explore.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" />
+          </svg>
+          Explore
+        </a>
+
+        <a href="compare.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="7" height="16" rx="2" /><rect x="14" y="4" width="7" height="16" rx="2" />
+          </svg>
+          Compare
+        </a>
+
+        <a href="saved.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h12v18l-6-4-6 4z" />
+          </svg>
+          Saved
+          
+          <span class="nav-badge" id="savedCountBadge">0</span>
+        </a>
+
+        <a href="about.html" class="nav-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" />
+          </svg>
+          About
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main class="container">
+
+    
+    <section class="page-header">
+      <h1>About <span>The Studio</span></h1>
+      <p>How regional trend intelligence helps creators turn local momentum into high-performing content.</p>
+    </section>
+
+    
+    <section class="about-grid" aria-label="Project overview">
+      <article class="info-card">
+        <h2>The Problem</h2>
+        <p>Most trend tools show global noise that is already oversaturated, leaving regional creators guessing what actually resonates in their city or niche.</p>
+      </article>
+
+      <article class="info-card">
+        <h2>Our Solution</h2>
+        <p>A region-first content studio that tracks local momentum (Emerging, Peaking, Fading) by category and audience, paired with ready-to-use hooks, captions, and hashtags.</p>
+      </article>
+    </section>
+
+    
+    <section class="info-card" aria-labelledby="featuresHeading">
+      <h2 id="featuresHeading">Core Features</h2>
+      <ul class="feature-list">
+        <li>
+          <strong>Explore</strong>
+          <span>Filter trends by region, category, audience, and keyword.</span>
+        </li>
+        <li>
+          <strong>Compare</strong>
+          <span>Side-by-side regional gap and overlap analysis.</span>
+        </li>
+        <li>
+          <strong>Saved Vault</strong>
+          <span><code>localStorage</code>-backed ideas and filter presets with <code>.txt</code> export.</span>
+        </li>
+        <li>
+          <strong>Modular API Layer</strong>
+          <span>Switch from mock data to a live API without changing the pages.</span>
+        </li>
+      </ul>
+    </section>
+
+    
+    <section class="info-card api-spec-card" aria-labelledby="apiHeading">
+      <h2 id="apiHeading">How Data Works &amp; the API Contract</h2>
+      <p>
+        Every page reads its trends through <code>api.js</code>. Right now it is powered by the mock data in
+        <code>data.js</code>, and it is ready to connect to a live REST endpoint: it will call
+        <code>GET /trends</code> with optional <code>region</code>, <code>category</code> and
+        <code>audience</code> query parameters, and expects an array of objects in the format below.
+      </p>
+      <p>
+        Backend teammates: return exactly this shape so the frontend plugs in without changes.
+      </p>
+
+<pre tabindex="0" aria-label="Example trend object returned by the API"><code>{
+  "id": 1,
+  "region": "Delhi",
+  "category": "Gaming",
+  "audience": ["Gen Z", "Students"],
+  "momentum": "Emerging",
+  "title": "Budget gaming phone setups",
+  "why": "Festive sales are pushing interest in affordable gaming phones.",
+  "updatedHoursAgo": 3,
+  "ideas": [
+    {
+      "angle": "Educational",
+      "format": "Reel",
+      "hook": "Best gaming phone under 20k?",
+      "caption": "We tested 3 budget phones so you don't have to.",
+      "hashtags": ["#BudgetGaming", "#DelhiGamers"]
+    }
+  ]
+}</code></pre>
+    </section>
+
+    
+    <section class="about-grid" aria-label="Tech stack, future scope and team">
+
+      <article class="info-card">
+        <h2>Tech Used &amp; Future Scope</h2>
+
+        <h3>Built with</h3>
+        <ul class="chip-list">
+          <li>Vanilla HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript (ES6+)</li>
+          <li><code>localStorage</code> persistence</li>
+        </ul>
+
+        <h3>Future scope</h3>
+        <ul class="info-list">
+          <li>Live Google Trends and social API integration</li>
+          <li>AI hook regeneration</li>
+          <li>Multi-language regional support</li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <h2>Team</h2>
+        
+        <ul class="team-list">
+          <li><strong>Member 1</strong> — Frontend &amp; UI</li>
+          <li><strong>Member 2</strong> — Data &amp; API Integration</li>
+          <li><strong>Member 3</strong> — Product &amp; Research</li>
+        </ul>
+      </article>
+
+    </section>
+
+  </main>
+
+  
+  <footer class="footer">Note: All trends currently displayed are sample data for demonstration purposes.</footer>
+
+  
+  <script defer src="config.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="common.js"></script>
+</body>
+</html>
